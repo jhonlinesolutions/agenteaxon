@@ -4,6 +4,7 @@
 import ArticleShell from '../../layouts/ArticleShell.astro';
 import CtaWhatsApp from '../../components/CtaWhatsApp.astro';
 import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
 import { SITE } from '../../config/site';
 
 const path = '/eua/';
@@ -14,11 +15,25 @@ const passos = [
   { t: 'Converse como um cliente americano', d: 'Peça um orçamento. A IA pergunta o serviço, o endereço, o tamanho e o melhor dia, uma coisa de cada vez.' },
   { t: 'Veja o resumo em português', d: 'No fim você recebe o resumo do pedido em português, do jeito que o dono do negócio recebe no WhatsApp.' },
 ];
+const noNegocio = [
+  { t: 'Um número americano só seu', d: 'Você divulga esse número no Google, no Yelp, no cartão e no carro. Quando não dá para atender, o Axon assume.' },
+  { t: 'O cliente recebe SMS na hora', d: 'Em inglês, com o nome da sua empresa. Ele pergunta o que o cliente precisa, onde é, o tamanho e o melhor dia.' },
+  { t: 'Você recebe o resumo no WhatsApp', d: 'Em português, com tudo o que precisa para passar o preço e fechar. Sem ouvir recado em inglês nem perder a vez.' },
+];
+const incluso = ['Número americano próprio', 'Registro do número nas operadoras dos EUA', 'IA respondendo por SMS em inglês, 24 horas', 'Resumo de cada cliente no seu WhatsApp, em português', 'Ajustes no atendimento sempre que precisar', 'Suporte em português'];
+const faq = [
+  { q: 'Preciso falar inglês?', a: 'Não. O Axon conversa com o cliente em inglês e te manda tudo em português. Você só entra para fechar o serviço, do jeito que preferir.' },
+  { q: 'Quanto custa?', a: 'US$ 97 por mês, mais US$ 97 de instalação, cobrada uma vez só. No plano anual são US$ 970 por ano, sem taxa de instalação. O pagamento é por cartão, em dólar.' },
+  { q: 'Quanto tempo leva para começar?', a: 'Depois da conversa, montamos o atendimento com os serviços e a região da sua empresa. O número passa pelo registro obrigatório das operadoras americanas, que leva de alguns dias a umas duas semanas.' },
+  { q: 'E o número que eu já uso?', a: 'Você continua com ele. Na demonstração vemos a melhor forma de usar os dois: divulgar o número novo, desviar para ele as ligações que você não atende, ou as duas coisas.' },
+  { q: 'Tem fidelidade?', a: 'O plano mensal não tem fidelidade: você cancela quando quiser. O plano anual é pago de uma vez, com dois meses de desconto.' },
+  { q: 'Funciona com cliente que fala espanhol?', a: 'Sim. O Axon responde no idioma em que o cliente escreve, e o resumo para você chega sempre em português.' },
+];
 const nichos = ['Limpeza de casas e escritórios', 'Pintura, drywall e pisos', 'Paisagismo e jardinagem', 'Handyman e reformas', 'Unhas, cabelo e estética', 'Mudanças e entregas'];
 ---
 <ArticleShell
   seoTitle="Axon nos EUA: teste a IA que atende o cliente que você não atendeu"
-  description="Para brasileiros com negócio nos EUA: ligue para o número de demonstração, ninguém atende, e veja a IA responder o cliente por SMS em inglês."
+  description="Para brasileiros com negócio nos EUA: ligue para o número de demonstração, ninguém atende, e veja a IA responder o cliente por SMS em inglês. A partir de US$ 97 por mês."
   path={path}
   eyebrow="Para brasileiros com negócio nos EUA"
   title="Ligue agora. Eu não vou atender."
@@ -54,6 +69,43 @@ const nichos = ['Limpeza de casas e escritórios', 'Pintura, drywall e pisos', '
       </ul>
       <p>O Axon responde o cliente em inglês (ou em português e espanhol), entende o que ele precisa e te manda no WhatsApp, em português, só o que interessa para você fechar o serviço.</p>
     </div>
+
+    <div class="prosa">
+      <h2>Como fica no seu negócio</h2>
+    </div>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+      {noNegocio.map((p, i) => (
+        <li class="cartao p-6" data-reveal={i * 90}>
+          <p class="font-semibold">{p.t}</p>
+          <p class="mt-2 text-sm leading-relaxed text-texto">{p.d}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="prosa">
+      <h2>Quanto custa</h2>
+      <p>Um único serviço perdido, uma faxina ou um orçamento que foi para o concorrente, costuma valer mais do que um mês inteiro de Axon.</p>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="cartao p-6 sm:p-8" data-reveal>
+        <p class="text-sm font-semibold tracking-wide text-roxo uppercase">Mensal</p>
+        <p class="titulo mt-2 text-4xl">US$ 97<span class="text-lg text-suave">/mês</span></p>
+        <p class="mt-2 text-sm text-suave">+ US$ 97 de instalação, uma vez só. Sem fidelidade.</p>
+      </div>
+      <div class="cartao p-6 sm:p-8" data-reveal="90">
+        <p class="text-sm font-semibold tracking-wide text-roxo uppercase">Anual</p>
+        <p class="titulo mt-2 text-4xl">US$ 970<span class="text-lg text-suave">/ano</span></p>
+        <p class="mt-2 text-sm text-suave">Sem taxa de instalação. Dois meses de desconto.</p>
+      </div>
+    </div>
+    <div class="prosa mt-8">
+      <p>Nos dois planos estão inclusos:</p>
+      <ul>
+        {incluso.map((x) => <li>{x}</li>)}
+      </ul>
+    </div>
+
+    <div class="mt-16"><Faq items={faq} title="Dúvidas de quem está nos EUA" /></div>
 
     <div class="mt-10"><CtaWhatsApp origem="eua" label="Quero o Axon no meu negócio" mensagem="Olá! Vim pela página do Axon para os EUA e quero saber mais." /></div>
   </div>
