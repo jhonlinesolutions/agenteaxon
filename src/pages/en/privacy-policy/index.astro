@@ -1,0 +1,56 @@
+---
+// Versão em inglês exigida pelo registro A2P 10DLC (título "Privacy Policy", frase de não compartilhamento, marca Axon).
+import ArticleShell from '../../../layouts/ArticleShell.astro';
+import { SITE } from '../../../config/site';
+
+const path = '/en/privacy-policy/';
+const c = SITE.company;
+const n = SITE.usDemo;
+---
+<ArticleShell
+  seoTitle="Privacy Policy | Axon"
+  description="How Axon, by JH Online Solutions, collects, uses and protects personal data, including phone numbers and text messages sent to our U.S. number."
+  path={path}
+  title="Privacy Policy"
+  lead="Axon, an AI assistant for business messaging, operated by JH Online Solutions LTDA."
+  breadcrumbs={[{ name: 'Privacy Policy', path }]}
+  lang="en"
+>
+  <div class="prosa pb-10">
+    <p><em>Last updated: December 9, 2026.</em> A Portuguese version is available at <a href="/privacidade/">/privacidade/</a>.</p>
+
+    <h2>1. Who we are</h2>
+    <p><strong>Axon</strong> is a service of <strong>{c.legalName}</strong> (Brazilian company registration CNPJ {c.cnpj}), {c.street}, {c.city} – {c.region}, Brazil, ZIP {c.postalCode}. We are responsible for the personal data described in this policy. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>2. Data we collect</h2>
+    <ul>
+      <li><strong>Calls and text messages to our U.S. number ({n.display})</strong>: your phone number, the date and time, and the content of the messages you send us.</li>
+      <li><strong>WhatsApp and e-mail contacts</strong>: your name, phone number and what you tell us when you contact us.</li>
+      <li><strong>Website usage</strong>: pages visited, device and approximate location, through cookies (Google Analytics, Google Ads and Meta Pixel).</li>
+    </ul>
+
+    <h2>3. How we use it</h2>
+    <ul>
+      <li>To reply to you by text message and continue the conversation you started;</li>
+      <li>To show how Axon works (demo line) and to follow up if you ask us about the service;</li>
+      <li>To keep records required by law and to protect against fraud and abuse;</li>
+      <li>To measure and improve our website and ads.</li>
+    </ul>
+
+    <h2>4. SMS messaging</h2>
+    <p>We only send text messages to people who called or texted us first. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> at any time to stop receiving messages, or <strong>HELP</strong> for help. Details in our <a href="/en/sms-terms/">SMS Terms &amp; Conditions</a>.</p>
+    <p><strong>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</strong> No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.</p>
+
+    <h2>5. Service providers</h2>
+    <p>We use providers that process data only on our behalf and only to run the service: our phone and SMS carrier (Twilio), our cloud hosting and database providers, and the AI provider that drafts the replies (Google). They may not use your data for their own marketing. We may also disclose data when required by law or court order.</p>
+
+    <h2>6. Security and retention</h2>
+    <p>Data is encrypted in transit, access is restricted to authorized people, and each client's data is kept separate. Demo-line conversations are kept for up to 12 months; business contacts for up to 2 years without new contact; client data as required by contract and law.</p>
+
+    <h2>7. Your rights</h2>
+    <p>You can ask to access, correct or delete your data, or to stop receiving messages, by writing to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We reply within 15 days. Brazilian residents also have the rights of the LGPD (Law 13.709/2018).</p>
+
+    <h2>8. Changes</h2>
+    <p>We may update this policy. The date at the top shows the latest version.</p>
+  </div>
+</ArticleShell>

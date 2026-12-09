@@ -1,0 +1,60 @@
+---
+// Página da demonstração para brasileiros nos EUA (número Twilio). Fora do índice até a demo estar no ar.
+// O aviso de SMS em inglês é exigido pelas operadoras americanas (registro A2P 10DLC): não remover.
+import ArticleShell from '../../layouts/ArticleShell.astro';
+import CtaWhatsApp from '../../components/CtaWhatsApp.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../config/site';
+
+const path = '/eua/';
+const n = SITE.usDemo;
+const passos = [
+  { t: 'Ligue para o número', d: `Ligue para ${n.display}. Ninguém vai atender, de propósito: é o que acontece quando você está no meio de um serviço.` },
+  { t: 'Receba o SMS na hora', d: 'Segundos depois chega uma mensagem, em inglês, como se fosse a sua empresa respondendo ao cliente que ligou.' },
+  { t: 'Converse como um cliente americano', d: 'Peça um orçamento. A IA pergunta o serviço, o endereço, o tamanho e o melhor dia, uma coisa de cada vez.' },
+  { t: 'Veja o resumo em português', d: 'No fim você recebe o resumo do pedido em português, do jeito que o dono do negócio recebe no WhatsApp.' },
+];
+const nichos = ['Limpeza de casas e escritórios', 'Pintura, drywall e pisos', 'Paisagismo e jardinagem', 'Handyman e reformas', 'Unhas, cabelo e estética', 'Mudanças e entregas'];
+---
+<ArticleShell
+  seoTitle="Axon nos EUA: teste a IA que atende o cliente que você não atendeu"
+  description="Para brasileiros com negócio nos EUA: ligue para o número de demonstração, ninguém atende, e veja a IA responder o cliente por SMS em inglês."
+  path={path}
+  eyebrow="Para brasileiros com negócio nos EUA"
+  title="Ligue agora. Eu não vou atender."
+  lead="Enquanto você limpa, pinta ou atende alguém, o cliente americano liga, ninguém atende e ele chama o próximo da lista. Veja o que o Axon faz nessa hora."
+  breadcrumbs={[{ name: 'Axon nos EUA', path }]}
+  noindex
+  ctaOrigem="eua-final"
+>
+  <div class="pb-10">
+    <div class="cartao p-6 sm:p-8">
+      <p class="text-sm font-semibold tracking-wide text-roxo uppercase">Número de demonstração</p>
+      <p class="titulo mt-2 text-4xl sm:text-5xl"><a href={`tel:${n.e164}`} class="hover:text-roxo">{n.display}</a></p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href={`tel:${n.e164}`} class="btn btn-primario" data-eua="ligar"><Icon name="telefone" class="size-[18px]" /><span>Ligar agora</span></a>
+        <a href={`sms:${n.e164}`} class="btn btn-fantasma" data-eua="sms"><Icon name="conversa" class="size-[18px]" /><span>Mandar um SMS</span></a>
+      </div>
+      <div id="sms-disclosure" lang="en" class="mt-6 rounded-2xl bg-roxo-50 p-4 text-sm leading-relaxed text-texto">
+        <p><strong>Axon Demo Line (SMS).</strong> By calling or texting {n.display}, you agree to receive automated text messages from Axon replying to your contact. We only reply to people who contact us first. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. See our <a href="/en/sms-terms/" class="font-medium text-roxo underline underline-offset-4">SMS Terms</a> and <a href="/en/privacy-policy/" class="font-medium text-roxo underline underline-offset-4">Privacy Policy</a>.</p>
+      </div>
+      <p class="mt-3 text-sm text-suave">Ao ligar ou mandar SMS, você recebe respostas automáticas do Axon. Para parar, responda STOP. A ligação e os SMS seguem as tarifas do seu plano.</p>
+    </div>
+
+    <div class="prosa">
+      <h2>Como funciona a demonstração</h2>
+      <ol>
+        {passos.map((p) => <li><strong>{p.t}.</strong> {p.d}</li>)}
+      </ol>
+
+      <h2>Para quem é</h2>
+      <p>Para quem trabalha com as mãos ocupadas e não pode parar para atender o telefone:</p>
+      <ul>
+        {nichos.map((x) => <li>{x}</li>)}
+      </ul>
+      <p>O Axon responde o cliente em inglês (ou em português e espanhol), entende o que ele precisa e te manda no WhatsApp, em português, só o que interessa para você fechar o serviço.</p>
+    </div>
+
+    <div class="mt-10"><CtaWhatsApp origem="eua" label="Quero o Axon no meu negócio" mensagem="Olá! Vim pela página do Axon para os EUA e quero saber mais." /></div>
+  </div>
+</ArticleShell>

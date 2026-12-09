@@ -15,9 +15,10 @@ interface Props {
   jsonLd?: object[];
   breadcrumbs?: Breadcrumb[];
   type?: 'website' | 'article';
+  lang?: string;
 }
 
-const { title, description, path, ogImage = '/og/axon.png', ogAlt, noindex = false, jsonLd = [], breadcrumbs, type = 'website' } = Astro.props;
+const { title, description, path, ogImage = '/og/axon.png', ogAlt, noindex = false, jsonLd = [], breadcrumbs, type = 'website', lang = 'pt-BR' } = Astro.props;
 const canonical = new URL(path, SITE.url).href;
 const image = new URL(ogImage, SITE.url).href;
 // Tamanho real da imagem: arquivos de public/ são medidos; as geradas pelo Astro (capas) já saem em 1200x630.
@@ -80,7 +81,7 @@ const graph = {
 <link rel="canonical" href={canonical} />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 <meta property="og:type" content={type} />
-<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale" content={lang.replace('-', '_')} />
 <meta property="og:site_name" content="Axon" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

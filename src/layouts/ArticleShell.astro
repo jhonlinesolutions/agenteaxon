@@ -19,12 +19,13 @@ interface Props {
   noindex?: boolean;
   ctaOrigem?: string;
   wide?: boolean;
+  lang?: string;
 }
 
-const { seoTitle, description, path, title, lead, eyebrow, updated, answer, breadcrumbs, jsonLd, ogImage, noindex, ctaOrigem, wide = false } = Astro.props;
+const { seoTitle, description, path, title, lead, eyebrow, updated, answer, breadcrumbs, jsonLd, ogImage, noindex, ctaOrigem, wide = false, lang } = Astro.props;
 const dataFmt = updated && new Date(`${updated}T12:00:00-03:00`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={seoTitle} description={description} path={path} breadcrumbs={breadcrumbs} jsonLd={jsonLd} ogImage={ogImage} noindex={noindex}>
+<Base title={seoTitle} description={description} path={path} breadcrumbs={breadcrumbs} jsonLd={jsonLd} ogImage={ogImage} noindex={noindex} lang={lang}>
   <section class="relative overflow-hidden">
     <div class="orbe -top-32 -right-24 size-96 bg-[#d9ccff]" aria-hidden="true"></div>
     <div class="orbe top-24 -left-32 size-72 bg-ciano-50" aria-hidden="true"></div>

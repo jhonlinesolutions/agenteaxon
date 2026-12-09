@@ -9,6 +9,8 @@ export const SITE = {
   adsId: 'AW-18148907605',
   pixelIds: ['1031313369581014', '1436673954717854'],
   priceFrom: 497,
+  // Número americano da demonstração (Twilio), página /eua/.
+  usDemo: { e164: '+17818083199', display: '+1 (781) 808-3199' },
   company: {
     legalName: 'JH Online Solutions LTDA',
     cnpj: '48.194.871/0001-10',

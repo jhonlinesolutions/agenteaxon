@@ -1,0 +1,46 @@
+---
+// Termos do programa de SMS exigidos pelo registro A2P 10DLC. Manter em inglês.
+import ArticleShell from '../../../layouts/ArticleShell.astro';
+import { SITE } from '../../../config/site';
+
+const path = '/en/sms-terms/';
+const c = SITE.company;
+const n = SITE.usDemo;
+---
+<ArticleShell
+  seoTitle="SMS Terms & Conditions | Axon"
+  description="Terms for the Axon Demo Line text messages: how to opt in and out, message frequency, rates, help and support contact."
+  path={path}
+  title="SMS Terms & Conditions"
+  lead="Axon Demo Line, operated by JH Online Solutions LTDA."
+  breadcrumbs={[{ name: 'SMS Terms', path }]}
+  lang="en"
+>
+  <div class="prosa pb-10">
+    <p><em>Last updated: December 9, 2026.</em></p>
+
+    <h2>1. Program</h2>
+    <p>The <strong>Axon Demo Line</strong> ({n.display}) shows how Axon, an AI assistant for small businesses, answers customers by text. When you call and nobody answers, or when you text the number, Axon replies by SMS and continues the conversation with you.</p>
+
+    <h2>2. How you opt in</h2>
+    <p>You opt in by calling or texting {n.display} yourself, for example after seeing the number on <a href="/eua/">agenteaxon.com.br/eua</a> or in our ads. We never send the first message, and we only reply to the conversation you started.</p>
+
+    <h2>3. Message frequency and cost</h2>
+    <p>Message frequency varies with the conversation, usually up to 20 messages per conversation. <strong>Message and data rates may apply</strong> according to your mobile plan.</p>
+
+    <h2>4. How to opt out</h2>
+    <p>Reply <strong>STOP</strong> (or CANCEL, END, QUIT, UNSUBSCRIBE) at any time. You will receive one confirmation message and no more messages after that. To start again, reply <strong>START</strong>.</p>
+
+    <h2>5. Help</h2>
+    <p>Reply <strong>HELP</strong> for help, or contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>6. Carriers</h2>
+    <p>Carriers are not liable for delayed or undelivered messages.</p>
+
+    <h2>7. Privacy</h2>
+    <p>See our <a href="/en/privacy-policy/">Privacy Policy</a>. We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</p>
+
+    <h2>8. Company</h2>
+    <p>{c.legalName}, CNPJ {c.cnpj}, {c.street}, {c.city} – {c.region}, Brazil.</p>
+  </div>
+</ArticleShell>

@@ -25,13 +25,14 @@ interface Props {
   jsonLd?: object[];
   breadcrumbs?: Breadcrumb[];
   type?: 'website' | 'article';
+  lang?: string;
 }
 
 const props = Astro.props;
 const path = props.path ?? Astro.url.pathname;
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={props.lang ?? 'pt-BR'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
