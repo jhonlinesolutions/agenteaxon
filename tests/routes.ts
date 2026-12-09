@@ -5,7 +5,7 @@ const BLOG_DIR = new URL('../src/content/blog/', import.meta.url);
 export const BLOG_SLUGS = readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).sort();
 export const blogPubDate = (slug: string) => readFileSync(new URL(`${slug}.md`, BLOG_DIR), 'utf8').match(/^pubDate:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
 
-export const NOINDEX_ROUTES = ['/obrigado/', '/assinatura/', '/eua/'];
+export const NOINDEX_ROUTES = ['/obrigado/', '/assinatura/'];
 
 export const INDEXABLE_ROUTES = [
   '/',
@@ -21,6 +21,7 @@ export const INDEXABLE_ROUTES = [
   '/termos/',
   '/en/privacy-policy/',
   '/en/sms-terms/',
+  '/eua/',
   '/blog/',
   ...BLOG_SLUGS.map((s) => `/blog/${s}/`),
 ];

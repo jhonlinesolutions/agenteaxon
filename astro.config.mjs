@@ -14,7 +14,7 @@ const datas = Object.fromEntries(
 );
 const maisRecente = Object.values(datas).sort().at(-1);
 
-const NOINDEX = ['/obrigado/', '/assinatura/', '/eua/'];
+const NOINDEX = ['/obrigado/', '/assinatura/'];
 
 export default defineConfig({
   site: 'https://agenteaxon.com.br',
