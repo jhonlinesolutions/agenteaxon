@@ -16,3 +16,7 @@
 /termos.html /termos/ 301
 /:p/termos.html /termos/ 301
 /blog/:p/termos.html /termos/ 301
+
+# Link curto do SMS final da demo dos EUA (+1 781 808-3199) → WhatsApp da JH com mensagem pronta
+/eua/wa https://wa.me/5511963765638?text=Oi!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20Axon%20nos%20EUA%20e%20quero%20saber%20mais. 302
+/eua/wa/ https://wa.me/5511963765638?text=Oi!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20Axon%20nos%20EUA%20e%20quero%20saber%20mais. 302
