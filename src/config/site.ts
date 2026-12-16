@@ -27,6 +27,7 @@ export const NAV = [
   { href: '/sobre/', label: 'Sobre' },
   { href: '/blog/', label: 'Blog' },
   { href: '/contato/', label: 'Contato' },
+  { href: '/eua/', label: 'EUA', bandeira: true },
 ];
 
 export const FOOTER_LINKS = [

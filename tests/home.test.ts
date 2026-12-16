@@ -20,6 +20,7 @@ describe('home', () => {
     expect(a!.getAttribute('href')).toBe('/eua/');
     expect(a!.text).toMatch(/Novo/);
     expect(a!.text).toMatch(/EUA/);
+    expect(a!.querySelector('svg[data-bandeira-eua]')).toBeTruthy();
     // vem antes do h1, no hero
     const html = readPage('/');
     expect(html.indexOf('data-novidade')).toBeLessThan(html.indexOf('<h1'));

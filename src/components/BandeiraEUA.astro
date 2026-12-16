@@ -1,0 +1,17 @@
+---
+// Bandeira dos EUA em SVG: o emoji 🇺🇸 vira "us" no Windows.
+interface Props { class?: string }
+const { class: cls = 'h-4 w-auto' } = Astro.props;
+const listras = Array.from({ length: 13 }, (_, i) => i).filter((i) => i % 2 === 0);
+const estrelas: [number, number][] = [];
+for (let l = 0; l < 9; l++) {
+  const n = l % 2 === 0 ? 6 : 5;
+  for (let c = 0; c < n; c++) estrelas.push([(l % 2 === 0 ? 41 : 82) + c * 82, 35 + l * 35]);
+}
+---
+<svg viewBox="0 0 1235 650" class={cls} role="img" aria-label="Bandeira dos EUA" data-bandeira-eua>
+  <rect width="1235" height="650" fill="#fff" />
+  {listras.map((i) => <rect y={i * 50} width="1235" height="50" fill="#B22234" />)}
+  <rect width="494" height="350" fill="#3C3B6E" />
+  {estrelas.map(([x, y]) => <circle cx={x} cy={y} r="13" fill="#fff" />)}
+</svg>

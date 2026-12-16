@@ -12,6 +12,14 @@ describe('tracking em todas as páginas', () => {
   });
 });
 
+describe('menu', () => {
+  it.each(['/', '/blog/', '/sobre/'])('%s tem EUA com bandeira no menu do computador e do celular', (r) => {
+    const links = loadPage(r).querySelectorAll('header a[href="/eua/"]');
+    expect(links.length).toBe(2);
+    for (const a of links) expect(a.querySelector('svg[data-bandeira-eua]')).toBeTruthy();
+  });
+});
+
 describe('rodapé', () => {
   it.each(routes)('%s tem crédito da JH e CNPJ da matriz', (r) => {
     const footer = loadPage(r).querySelector('footer')?.toString() ?? '';
