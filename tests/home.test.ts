@@ -14,6 +14,17 @@ describe('home', () => {
     expect(html).toContain('15 dias');
   });
 
+  it('destaca a novidade dos EUA no topo, com link para /eua/', () => {
+    const a = home().querySelector('[data-novidade]');
+    expect(a?.tagName).toBe('A');
+    expect(a!.getAttribute('href')).toBe('/eua/');
+    expect(a!.text).toMatch(/Novo/);
+    expect(a!.text).toMatch(/EUA/);
+    // vem antes do h1, no hero
+    const html = readPage('/');
+    expect(html.indexOf('data-novidade')).toBeLessThan(html.indexOf('<h1'));
+  });
+
   it('tem FAQPage', () => {
     expect(ldOfType(home(), 'FAQPage').length).toBe(1);
   });
