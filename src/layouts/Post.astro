@@ -4,6 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
 import CtaWhatsApp from '../components/CtaWhatsApp.astro';
 import FinalCta from '../components/FinalCta.astro';
+import NovidadeEUA from '../components/NovidadeEUA.astro';
 import Autor from '../components/Autor.astro';
 import { SITE } from '../config/site';
 import { autorLd } from '../lib/autor';
@@ -55,7 +56,8 @@ const faqLd = faq.length > 0 && {
         <nav aria-label="Você está em" class="text-sm text-suave">
           <a href="/" class="hover:text-roxo">Início</a> <span aria-hidden="true">/</span> <a href="/blog/" class="hover:text-roxo">Blog</a>
         </nav>
-        <h1 class="titulo mt-8 text-[2.5rem] sm:text-6xl">{title}</h1>
+        <NovidadeEUA class="mt-6" />
+        <h1 class="titulo mt-6 text-[2.5rem] sm:text-6xl">{title}</h1>
         <p class="mt-5 text-lg leading-relaxed text-texto">{description}</p>
         <p class="mt-5 text-sm text-suave">
           <Autor /> · <time datetime={pubDate.toISOString().slice(0, 10)}>{fmt(pubDate)}</time>

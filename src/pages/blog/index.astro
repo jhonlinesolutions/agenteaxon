@@ -2,6 +2,7 @@
 import { postsRecentes } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import NovidadeEUA from '../../components/NovidadeEUA.astro';
 import { SITE } from '../../config/site';
 
 const posts = await postsRecentes();
@@ -27,6 +28,7 @@ const blogLd = {
   <section class="relative overflow-hidden">
     <div class="orbe -top-32 -right-24 size-96 bg-[#d9ccff]" aria-hidden="true"></div>
     <div class="container-x relative pt-14 pb-10 md:pt-20">
+      <NovidadeEUA class="mb-6" />
       <p class="text-sm font-semibold tracking-wide text-roxo uppercase">Blog</p>
       <h1 class="titulo mt-3 max-w-3xl text-5xl sm:text-6xl">Atendimento no WhatsApp, sem enrolação.</h1>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-texto">Guias práticos para responder mais rápido, perder menos clientes e usar inteligência artificial a favor do seu negócio.</p>

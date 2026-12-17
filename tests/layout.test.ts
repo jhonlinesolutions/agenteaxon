@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { LEGACY_ROUTES } from './routes';
+import { BLOG_POSTS, LEGACY_ROUTES } from './routes';
 import { allDistFiles, ldOfType, loadPage, readPage } from './helpers';
 
 const routes = LEGACY_ROUTES;
@@ -17,6 +17,16 @@ describe('menu', () => {
     const links = loadPage(r).querySelectorAll('header a[href="/eua/"]');
     expect(links.length).toBe(2);
     for (const a of links) expect(a.querySelector('svg[data-bandeira-eua]')).toBeTruthy();
+  });
+});
+
+describe('novidade EUA no blog', () => {
+  it.each(['/blog/', ...BLOG_POSTS])('%s mostra o selo com bandeira antes do h1', (r) => {
+    const a = loadPage(r).querySelector('[data-novidade]');
+    expect(a?.getAttribute('href')).toBe('/eua/');
+    expect(a!.querySelector('svg[data-bandeira-eua]')).toBeTruthy();
+    const html = readPage(r);
+    expect(html.indexOf('data-novidade')).toBeLessThan(html.indexOf('<h1'));
   });
 });
 
