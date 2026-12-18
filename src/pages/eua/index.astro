@@ -49,6 +49,10 @@ const nichos = ['Limpeza de casas e escritórios', 'Pintura, drywall e pisos', '
         <a href={`tel:${n.e164}`} class="btn btn-primario" data-eua="ligar"><Icon name="telefone" class="size-[18px]" /><span>Ligar agora</span></a>
         <a href={`sms:${n.e164}`} class="btn btn-fantasma" data-eua="sms"><Icon name="conversa" class="size-[18px]" /><span>Mandar um SMS</span></a>
       </div>
+      <div class="mt-5 rounded-2xl border border-roxo-100 p-4">
+        <p class="text-sm text-texto">Prefere conversar antes? Tire suas dúvidas em português, no WhatsApp.</p>
+        <CtaWhatsApp origem="eua-topo" label="Falar no WhatsApp" mensagem="Olá! Vim pela página do Axon para os EUA e quero saber mais." class="mt-3" />
+      </div>
       <div id="sms-disclosure" lang="en" class="mt-6 rounded-2xl bg-roxo-50 p-4 text-sm leading-relaxed text-texto">
         <p><strong>Axon Demo Line (SMS), by JH ONLINE SOLUTIONS LTDA.</strong> By calling or texting {n.display}, you agree to receive automated text messages from JH ONLINE SOLUTIONS LTDA (Axon) replying to your contact. We only reply to people who contact us first. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. See our <a href="/en/sms-terms/" class="font-medium text-roxo underline underline-offset-4">SMS Terms</a> and <a href="/en/privacy-policy/" class="font-medium text-roxo underline underline-offset-4">Privacy Policy</a>.</p>
       </div>

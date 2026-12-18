@@ -30,7 +30,20 @@ import { SITE } from '../config/site';
   ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
     window.addEventListener(ev, carregar, { once: true, passive: true });
   });
-  setTimeout(carregar, 4000);
+  // Visita de anúncio (UTM ou ID de clique): carrega já. No navegador do Instagram/Facebook muita gente sai
+  // antes dos 4 s, e aí o Meta nem registra a visita (a campanha otimiza no escuro).
+  if (/[?&](utm_|fbclid=|gclid=)/.test(location.search)) carregar();
+  else setTimeout(carregar, 4000);
+
+  // Ligar / SMS na /eua/ contam como contato (antes não eram medidos).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-eua]');
+    if (!a) return;
+    var tipo = a.getAttribute('data-eua');
+    gtag('event', 'eua_' + tipo, { origem: 'eua' });
+    fbq('track', 'Contact', { content_name: 'eua-' + tipo });
+    carregar();
+  });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-wa-origem]');
